@@ -290,16 +290,17 @@
       "group": "consumption",
       "source": "FRED:TOTALSA",
       "observations": [
-        {"period": "2026-10", "prints": [{"published": "2026-11-06", "value": 16.003}, {"published": "2026-11-25", "value": 16.058}]},
-        {"period": "2026-09", "prints": [{"published": "2026-10-02", "value": 16.378}, {"published": "2026-11-06", "value": 16.413}]},
-        {"period": "2026-08", "prints": [{"published": "2026-09-04", "value": 17.19}, {"published": "2026-09-30", "value": 16.982}, {"published": "2026-10-02", "value": 16.98}, {"published": "2026-11-06", "value": 16.975}]},
-        {"period": "2026-07", "prints": [{"published": "2026-08-07", "value": 16.782}, {"published": "2026-08-26", "value": 16.757}, {"published": "2026-09-30", "value": 16.58}, {"published": "2026-10-02", "value": 16.601}, {"published": "2026-11-06", "value": 16.596}]},
+        {"period": "2026-11", "prints": [{"published": "2026-12-04", "value": 16.213}]},
+        {"period": "2026-10", "prints": [{"published": "2026-11-06", "value": 16.003}, {"published": "2026-11-25", "value": 16.058}, {"published": "2026-12-04", "value": 16.139}]},
+        {"period": "2026-09", "prints": [{"published": "2026-10-02", "value": 16.378}, {"published": "2026-11-06", "value": 16.413}, {"published": "2026-12-04", "value": 16.444}]},
+        {"period": "2026-08", "prints": [{"published": "2026-09-04", "value": 17.19}, {"published": "2026-09-30", "value": 16.982}, {"published": "2026-10-02", "value": 16.98}, {"published": "2026-11-06", "value": 16.975}, {"published": "2026-12-04", "value": 16.99}]},
+        {"period": "2026-07", "prints": [{"published": "2026-08-07", "value": 16.782}, {"published": "2026-08-26", "value": 16.757}, {"published": "2026-09-30", "value": 16.58}, {"published": "2026-10-02", "value": 16.601}, {"published": "2026-11-06", "value": 16.596}, {"published": "2026-12-04", "value": 16.728}]},
         {"period": "2026-06", "prints": [{"published": "2026-07-03", "value": 16.949}, {"published": "2026-07-30", "value": 17.037}, {"published": "2026-08-07", "value": 17.043}, {"published": "2026-09-04", "value": 17.221}, {"published": "2026-09-30", "value": 17.217}, {"published": "2026-10-02", "value": 17.218}, {"published": "2026-11-06", "value": 17.217}]},
         {"period": "2026-05", "prints": [{"published": "2026-06-05", "value": 16.485}, {"published": "2026-06-25", "value": 16.508}, {"published": "2026-07-03", "value": 16.506}, {"published": "2026-07-30", "value": 16.52}, {"published": "2026-08-07", "value": 16.748}, {"published": "2026-09-04", "value": 16.744}, {"published": "2026-09-30", "value": 16.87}, {"published": "2026-11-06", "value": 16.869}]},
         {"period": "2026-04", "prints": [{"published": "2026-05-28", "value": 16.318}, {"published": "2026-06-05", "value": 16.395}, {"published": "2026-07-03", "value": 16.588}, {"published": "2026-07-30", "value": 16.605}, {"published": "2026-08-07", "value": 16.642}, {"published": "2026-09-04", "value": 16.636}, {"published": "2026-09-30", "value": 16.544}, {"published": "2026-11-06", "value": 16.542}]},
-        {"period": "2026-03", "prints": [{"published": "2026-04-03", "value": 16.686}, {"published": "2026-04-30", "value": 16.696}, {"published": "2026-05-28", "value": 16.537}, {"published": "2026-06-25", "value": 16.536}, {"published": "2026-07-03", "value": 16.676}, {"published": "2026-07-30", "value": 16.678}, {"published": "2026-08-07", "value": 16.66}, {"published": "2026-09-30", "value": 16.439}, {"published": "2026-11-06", "value": 16.449}]},
-        {"period": "2026-02", "prints": [{"published": "2026-03-06", "value": 16.118}, {"published": "2026-04-03", "value": 16.134}, {"published": "2026-04-30", "value": 16.098}, {"published": "2026-05-28", "value": 15.881}, {"published": "2026-07-30", "value": 15.883}, {"published": "2026-08-07", "value": 15.893}, {"published": "2026-09-30", "value": 15.925}, {"published": "2026-11-06", "value": 15.935}]},
-        {"period": "2026-01", "prints": [{"published": "2026-02-06", "value": 15.396}, {"published": "2026-02-20", "value": 15.199}, {"published": "2026-03-06", "value": 15.209}, {"published": "2026-04-03", "value": 15.215}, {"published": "2026-04-30", "value": 15.197}, {"published": "2026-05-28", "value": 14.987}, {"published": "2026-07-30", "value": 14.988}, {"published": "2026-08-07", "value": 14.999}, {"published": "2026-09-30", "value": 15.347}, {"published": "2026-11-06", "value": 15.357}]},
+        {"period": "2026-03", "prints": [{"published": "2026-04-03", "value": 16.686}, {"published": "2026-04-30", "value": 16.696}, {"published": "2026-05-28", "value": 16.537}, {"published": "2026-06-25", "value": 16.536}, {"published": "2026-07-03", "value": 16.676}, {"published": "2026-07-30", "value": 16.678}, {"published": "2026-08-07", "value": 16.66}, {"published": "2026-09-30", "value": 16.439}, {"published": "2026-11-06", "value": 16.449}, {"published": "2026-12-04", "value": 16.437}]},
+        {"period": "2026-02", "prints": [{"published": "2026-03-06", "value": 16.118}, {"published": "2026-04-03", "value": 16.134}, {"published": "2026-04-30", "value": 16.098}, {"published": "2026-05-28", "value": 15.881}, {"published": "2026-07-30", "value": 15.883}, {"published": "2026-08-07", "value": 15.893}, {"published": "2026-09-30", "value": 15.925}, {"published": "2026-11-06", "value": 15.935}, {"published": "2026-12-04", "value": 15.923}]},
+        {"period": "2026-01", "prints": [{"published": "2026-02-06", "value": 15.396}, {"published": "2026-02-20", "value": 15.199}, {"published": "2026-03-06", "value": 15.209}, {"published": "2026-04-03", "value": 15.215}, {"published": "2026-04-30", "value": 15.197}, {"published": "2026-05-28", "value": 14.987}, {"published": "2026-07-30", "value": 14.988}, {"published": "2026-08-07", "value": 14.999}, {"published": "2026-09-30", "value": 15.347}, {"published": "2026-11-06", "value": 15.357}, {"published": "2026-12-04", "value": 15.345}]},
         {"period": "2025-12", "prints": [{"published": "2026-01-22", "value": 16.481}, {"published": "2026-02-06", "value": 16.394}, {"published": "2026-02-20", "value": 16.401}, {"published": "2026-04-03", "value": 16.4}, {"published": "2026-09-30", "value": 16.403}]},
         {"period": "2025-11", "prints": [{"published": "2025-12-05", "value": 15.963}, {"published": "2025-12-26", "value": 15.926}, {"published": "2026-01-22", "value": 16.117}, {"published": "2026-02-06", "value": 16.003}, {"published": "2026-02-20", "value": 16.006}, {"published": "2026-09-30", "value": 16.154}]},
         {"period": "2025-10", "prints": [{"published": "2025-12-05", "value": 15.63}, {"published": "2026-01-22", "value": 15.807}, {"published": "2026-02-06", "value": 15.836}, {"published": "2026-02-20", "value": 15.843}, {"published": "2026-04-03", "value": 15.845}, {"published": "2026-09-30", "value": 16.027}]},
@@ -402,6 +403,7 @@
       "headline": true,
       "source": "FRED:UNRATE",
       "observations": [
+        {"period": "2026-11", "prints": [{"published": "2026-12-04", "value": 4.0}]},
         {"period": "2026-10", "prints": [{"published": "2026-11-06", "value": 4.1}]},
         {"period": "2026-09", "prints": [{"published": "2026-10-02", "value": 4.2}]},
         {"period": "2026-08", "prints": [{"published": "2026-09-04", "value": 4.1}]},
@@ -458,8 +460,9 @@
       "headline": true,
       "source": "FRED:PAYEMS",
       "observations": [
-        {"period": "2026-10", "prints": [{"published": "2026-11-06", "value": 165.0}]},
-        {"period": "2026-09", "prints": [{"published": "2026-10-02", "value": 29.0}, {"published": "2026-11-06", "value": 60.0}]},
+        {"period": "2026-11", "prints": [{"published": "2026-12-04", "value": -6.0}]},
+        {"period": "2026-10", "prints": [{"published": "2026-11-06", "value": 165.0}, {"published": "2026-12-04", "value": 144.0}]},
+        {"period": "2026-09", "prints": [{"published": "2026-10-02", "value": 29.0}, {"published": "2026-11-06", "value": 60.0}, {"published": "2026-12-04", "value": 3.0}]},
         {"period": "2026-08", "prints": [{"published": "2026-09-04", "value": 162.0}, {"published": "2026-10-02", "value": 133.0}, {"published": "2026-11-06", "value": 186.0}]},
         {"period": "2026-07", "prints": [{"published": "2026-08-07", "value": -23.0}, {"published": "2026-09-04", "value": 21.0}, {"published": "2026-10-02", "value": -10.0}]},
         {"period": "2026-06", "prints": [{"published": "2026-07-02", "value": 57.0}, {"published": "2026-08-07", "value": 20.0}, {"published": "2026-09-04", "value": 31.0}]},
@@ -514,8 +517,9 @@
       "group": "employment",
       "source": "FRED:CES0500000003",
       "observations": [
-        {"period": "2026-10", "prints": [{"published": "2026-11-06", "value": 0.369783412573}]},
-        {"period": "2026-09", "prints": [{"published": "2026-10-02", "value": 0.132415254237}, {"published": "2026-11-06", "value": 0.264830508475}]},
+        {"period": "2026-11", "prints": [{"published": "2026-12-04", "value": 0.210415570752}]},
+        {"period": "2026-10", "prints": [{"published": "2026-11-06", "value": 0.369783412573}, {"published": "2026-12-04", "value": 0.369588173178}]},
+        {"period": "2026-09", "prints": [{"published": "2026-10-02", "value": 0.132415254237}, {"published": "2026-11-06", "value": 0.264830508475}, {"published": "2026-12-04", "value": 0.31779661017}]},
         {"period": "2026-08", "prints": [{"published": "2026-09-04", "value": 0.265604249668}, {"published": "2026-10-02", "value": 0.318809776833}]},
         {"period": "2026-07", "prints": [{"published": "2026-08-07", "value": 0.0531914893617}, {"published": "2026-09-04", "value": 0.159616919393}, {"published": "2026-10-02", "value": 0.133014099495}]},
         {"period": "2026-06", "prints": [{"published": "2026-07-02", "value": 0.346574246868}, {"published": "2026-08-07", "value": 0.29341157642}, {"published": "2026-09-04", "value": 0.266737796746}]},
@@ -1242,8 +1246,8 @@
       "group": "output",
       "source": "FRED:DGORDER",
       "observations": [
-        {"period": "2026-10", "prints": [{"published": "2026-11-25", "value": 0.224025992796}]},
-        {"period": "2026-09", "prints": [{"published": "2026-10-27", "value": 1.84420126387}, {"published": "2026-11-03", "value": 1.91252561287}, {"published": "2026-11-25", "value": 1.99212818963}]},
+        {"period": "2026-10", "prints": [{"published": "2026-11-25", "value": 0.224025992796}, {"published": "2026-12-03", "value": 0.238713145407}]},
+        {"period": "2026-09", "prints": [{"published": "2026-10-27", "value": 1.84420126387}, {"published": "2026-11-03", "value": 1.91252561287}, {"published": "2026-11-25", "value": 1.99212818963}, {"published": "2026-12-03", "value": 2.0157141383}]},
         {"period": "2026-08", "prints": [{"published": "2026-09-25", "value": -0.0171262202432}, {"published": "2026-10-02", "value": -0.0714496604665}, {"published": "2026-10-27", "value": 0.123117803366}, {"published": "2026-11-03", "value": 0.143194567464}]},
         {"period": "2026-07", "prints": [{"published": "2026-08-26", "value": 1.07164244026}, {"published": "2026-09-02", "value": 1.07600534876}, {"published": "2026-09-25", "value": 0.858600448509}, {"published": "2026-10-02", "value": 0.869917415919}]},
         {"period": "2026-06", "prints": [{"published": "2026-07-27", "value": 0.319442862879}, {"published": "2026-08-04", "value": 0.47207960652}, {"published": "2026-08-26", "value": 0.542472187442}, {"published": "2026-09-02", "value": 0.580214592532}]},
@@ -1298,7 +1302,8 @@
       "group": "output",
       "source": "FRED:AMTMNO",
       "observations": [
-        {"period": "2026-09", "prints": [{"published": "2026-11-03", "value": 1.84104155764}]},
+        {"period": "2026-10", "prints": [{"published": "2026-12-03", "value": 1.00720293776}]},
+        {"period": "2026-09", "prints": [{"published": "2026-11-03", "value": 1.84104155764}, {"published": "2026-12-03", "value": 2.04630348088}]},
         {"period": "2026-08", "prints": [{"published": "2026-10-02", "value": 0.0986667913831}, {"published": "2026-11-03", "value": 0.326928038115}]},
         {"period": "2026-07", "prints": [{"published": "2026-09-02", "value": 0.885693002326}, {"published": "2026-10-02", "value": 0.767266148771}]},
         {"period": "2026-06", "prints": [{"published": "2026-08-04", "value": -0.347430923629}, {"published": "2026-09-02", "value": -0.158764851951}]},
@@ -1465,6 +1470,7 @@
       "headline": true,
       "source": "FactSet:ISM_MFG",
       "observations": [
+        {"period": "2026-11", "prints": [{"published": "2026-12-04", "value": 55.4}]},
         {"period": "2026-10", "prints": [{"published": "2026-11-25", "value": 55.5}]},
         {"period": "2026-09", "prints": [{"published": "2026-11-25", "value": 54.5}]},
         {"period": "2026-08", "prints": [{"published": "2026-11-25", "value": 54.6}]},
@@ -1488,6 +1494,7 @@
       "group": "surveys",
       "source": "FactSet:ISM_SERVICES",
       "observations": [
+        {"period": "2026-11", "prints": [{"published": "2026-12-04", "value": 55.8}]},
         {"period": "2026-10", "prints": [{"published": "2026-11-25", "value": 54.5}]},
         {"period": "2026-09", "prints": [{"published": "2026-11-25", "value": 54.9}]},
         {"period": "2026-08", "prints": [{"published": "2026-11-25", "value": 55.4}]},
@@ -2105,7 +2112,8 @@
         {"published": "2026-11-09", "value": 3.481},
         {"published": "2026-11-17", "value": 3.3842},
         {"published": "2026-11-18", "value": 3.2093},
-        {"published": "2026-11-25", "value": 2.9019}
+        {"published": "2026-11-25", "value": 2.9019},
+        {"published": "2026-12-01", "value": 3.1036}
       ]
     }
   ]

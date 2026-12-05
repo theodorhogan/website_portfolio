@@ -36,6 +36,19 @@
         {"date": "2026-12-03", "ticker": "VEEV", "name": "Veeva Systems", "when": "after-close", "epsEstimate": 2.34, "estimates": 7, "epsYearAgo": 2.04, "marketCapBn": 44.023017, "source": "lseg"},
         {"date": "2026-12-03", "ticker": "ULTA", "name": "Ulta Beauty", "when": "after-close", "epsEstimate": 5.66, "estimates": 12, "epsYearAgo": 5.14, "marketCapBn": 27.4776617, "source": "lseg"}
       ]
+    },
+    {
+      "week": "2026-12-04",
+      "rows": [
+        {"date": "2026-12-08", "ticker": "AZO", "name": "AutoZone", "when": "pre-market", "epsEstimate": 35.24, "estimates": 10, "epsYearAgo": 31.04, "marketCapBn": 50.803556, "source": "lseg"},
+        {"date": "2026-12-08", "ticker": "SNPS", "name": "Synopsys", "when": "after-close", "epsEstimate": 4.12, "estimates": 6, "epsYearAgo": 2.9, "marketCapBn": 81.627628, "source": "lseg"},
+        {"date": "2026-12-08", "ticker": "CASY", "name": "Caseys General Stores", "when": "after-close", "epsEstimate": 5.8, "estimates": 8, "epsYearAgo": 5.53, "marketCapBn": 26.2635254, "source": "lseg"},
+        {"date": "2026-12-08", "ticker": "LULU", "name": "lululemon athletica inc.", "when": "after-close", "epsEstimate": 1.11, "estimates": 10, "epsYearAgo": 2.59, "marketCapBn": 10.8909722, "source": "lseg"},
+        {"date": "2026-12-09", "ticker": "AVGO", "name": "Broadcom", "when": "after-close", "epsEstimate": 3.81, "estimates": 11, "epsYearAgo": 1.95, "marketCapBn": 1642.51055, "source": "lseg"},
+        {"date": "2026-12-09", "ticker": "ADBE", "name": "Adobe", "when": "after-close", "epsEstimate": 6.33, "estimates": 12, "epsYearAgo": 5.5, "marketCapBn": 84.771652, "source": "lseg"},
+        {"date": "2026-12-10", "ticker": "CIEN", "name": "Ciena", "when": "pre-market", "epsEstimate": 2.09, "estimates": 8, "epsYearAgo": 0.91, "marketCapBn": 41.606623, "source": "lseg"},
+        {"date": "2026-12-10", "ticker": "COST", "name": "Costco Wholesale", "when": "after-close", "epsEstimate": 4.94, "estimates": 11, "epsYearAgo": 4.5, "marketCapBn": 485.341856, "source": "lseg"}
+      ]
     }
   ]
 }

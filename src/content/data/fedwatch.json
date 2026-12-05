@@ -48,6 +48,7 @@
     {"week": "2026-11-06", "meeting": "2026-12-09", "projections": true, "preRate": 3.8775, "postRate": 4.07125, "hike50": 0.0, "hike25": 0.775, "hold": 0.225, "cut25": 0.0, "cut50": 0.0},
     {"week": "2026-11-13", "meeting": "2026-12-09", "projections": true, "preRate": 3.8775, "postRate": 4.14875, "hike50": 0.085, "hike25": 0.915, "hold": 0.0, "cut25": 0.0, "cut50": 0.0},
     {"week": "2026-11-20", "meeting": "2026-12-09", "projections": true, "preRate": 3.88, "postRate": 4.1125, "hike50": 0.0, "hike25": 0.93, "hold": 0.07, "cut25": 0.0, "cut50": 0.0},
-    {"week": "2026-11-27", "meeting": "2026-12-09", "projections": true, "preRate": 3.88, "postRate": 4.12659090909, "hike50": 0.0, "hike25": 0.986363636364, "hold": 0.0136363636363, "cut25": 0.0, "cut50": 0.0}
+    {"week": "2026-11-27", "meeting": "2026-12-09", "projections": true, "preRate": 3.88, "postRate": 4.12659090909, "hike50": 0.0, "hike25": 0.986363636364, "hold": 0.0136363636363, "cut25": 0.0, "cut50": 0.0},
+    {"week": "2026-12-04", "meeting": "2026-12-09", "projections": true, "preRate": 3.89, "postRate": 4.14011363636, "hike50": 0.000454545454522, "hike25": 0.999545454545, "hold": 0.0, "cut25": 0.0, "cut50": 0.0}
   ]
 }

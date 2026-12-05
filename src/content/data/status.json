@@ -1,77 +1,78 @@
 {
-  "generated": "2026-11-28T13:21:59Z",
+  "generated": "2026-12-05T09:16:23Z",
   "datasets": [
     {
       "file": "instruments.csv",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-04",
       "source": "watchlist.toml and fixed lists",
       "held": []
     },
     {
       "file": "closes-daily.csv",
-      "asOf": "2026-11-27",
-      "source": "yahoo; MSCI, R2000: backfill, factset",
+      "asOf": "2026-12-04",
+      "source": "yahoo; MSCI, R2000: backfill, factset; filled in from the workbook",
       "held": []
     },
     {
       "file": "index-ohlc.csv",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-04",
       "source": "yahoo",
       "held": []
     },
     {
       "file": "treasury-nominal.csv",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-03",
       "source": "treasury.gov",
       "held": []
     },
     {
       "file": "treasury-real.csv",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-03",
       "source": "treasury.gov",
       "held": []
     },
     {
       "file": "series.csv",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-04",
       "source": ", backfill, factset, fred",
       "held": []
     },
     {
       "file": "zq.csv",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-04",
       "source": "backfill, factset, yahoo",
       "held": []
     },
     {
       "file": "fedwatch.json",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-04",
       "source": "zq.csv, EFFR, Fed calendar",
       "held": []
     },
     {
       "file": "index-pe.csv",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-04",
       "source": "backfill, factset, lseg, na",
       "held": [
+        "STOXX600",
         "NIKKEI"
       ]
     },
     {
       "file": "econ-us.json",
-      "asOf": "2026-11-25",
+      "asOf": "2026-12-04",
       "source": "fred, factset",
       "held": []
     },
     {
       "file": "earnings.json",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-04",
       "source": "backfill, lseg",
       "held": []
     },
     {
       "file": "earnings-calendar.json",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-04",
       "source": "lseg, nasdaq",
       "held": []
     }

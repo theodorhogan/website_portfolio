@@ -1187,6 +1187,26 @@
         "forwardPe": 13.2,
         "source": {"title": "STOXX 600 Earnings Outlook", "url": "https://lipperalpha.refinitiv.com/2026/11/stoxx-600-earnings-outlook-26q3-november-26-2026/", "published": "2026-11-26"}
       }
+    },
+    {
+      "week": "2026-12-04",
+      "season": "2026Q3",
+      "reported": 493,
+      "total": 500,
+      "beatPct": 84.0,
+      "beatPctLongRun": 67.7,
+      "surprisePct": 5.9,
+      "epsGrowthPct": 34.7,
+      "epsGrowthExEnergyPct": 29.3,
+      "fwd4qEps": 408.48,
+      "reportingNextWeek": 8,
+      "comment": "LSEG's This Week in Earnings reports that 84.0% of the 493 S&P 500 companies that have reported for Q3 beat earnings estimates, against a long-term average of 67.7%, with an aggregate surprise of 5.9% above estimates. Health Care (12.0%) and Energy (9.5%) show the largest surprise factors, while Information Technology has the highest beat rate at 95.9%. Materials is the weak spot, with only 50.0% of companies beating and a 0.9% surprise.",
+      "source": {
+        "title": "This Week in Earnings",
+        "url": "https://lipperalpha.refinitiv.com/2026/12/this-week-in-earnings-26q3-december-4-2026/",
+        "published": "2026-12-04"
+      },
+      "stoxx": null
     }
   ]
 }
