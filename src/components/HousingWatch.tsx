@@ -3,7 +3,7 @@ import { lazy } from "../data/csvStore";
 import { formatEconValue, getEconIndicator, getEconReadings, type EconReading } from "../data/econData";
 import { getSeries, getTreasurySeries, type PricePoint } from "../data/ratesData";
 import { useNewsletterContext } from "../state/useNewsletterContext";
-import { formatPercentChange, getChangeTone, getInverseChangeTone } from "../utils/format";
+import { NA, formatPercentChange, getChangeTone, getInverseChangeTone } from "../utils/format";
 import { computePercentChange, getAlignedPoint } from "../utils/timeSeries";
 import { CompactMetricsTable, type CompactMetricsRow } from "./CompactMetricsTable";
 import { formatFigure, formatFigureChange, getWeekFigures, type CycleSeriesRow } from "./cycleWindow";
@@ -25,22 +25,22 @@ const getMortgageRows = lazy((): CycleSeriesRow[] => {
   const mortgage30 = getSeries("MORTGAGE_30Y");
   const treasury10 = getTreasurySeries().get("US10Y") ?? [];
 
-  // The survey is weekly and the Treasury curve daily: each survey date takes that day's 10-year yield, or the last one before it.
+  // The survey is weekly and the Treasury curve daily: each survey date takes that day's 10-year yield, or the day before's when the bond market was shut.
   const spread: PricePoint[] = [];
   for (const point of mortgage30) {
-    const treasury = getAlignedPoint(treasury10, point.time);
+    const treasury = getAlignedPoint(treasury10, point.time, 1);
     if (treasury) spread.push({ time: point.time, value: point.value - treasury.value });
   }
 
   return [
-    { label: "30Y FIXED", series: mortgage30 },
-    { label: "15Y FIXED", series: getSeries("MORTGAGE_15Y") },
-    { label: "30Y - UST 10Y", series: spread },
+    { label: "30Y FIXED", series: mortgage30, basis: "release" },
+    { label: "15Y FIXED", series: getSeries("MORTGAGE_15Y"), basis: "release" },
+    { label: "30Y - UST 10Y", series: spread, basis: "release" },
   ];
 });
 
-function buildMortgageRow({ label, series }: CycleSeriesRow, activeTime: number | null): CompactMetricsRow {
-  const figures = activeTime !== null ? getWeekFigures(series, activeTime, RATE_DECIMALS) : null;
+function buildMortgageRow({ label, series, basis }: CycleSeriesRow, activeTime: number | null): CompactMetricsRow {
+  const figures = activeTime !== null ? getWeekFigures(series, basis, activeTime, RATE_DECIMALS) : null;
   const weekChange = figures?.weekChange ?? null;
   const ytdChange = figures?.ytdChange ?? null;
 
@@ -75,13 +75,13 @@ function buildMonthlyRow(
   const yearAgo = latest ? findReading(readings, latest, -12) : null;
   const yearChange = computePercentChange(latest?.value ?? null, yearAgo?.value ?? null);
   const formatValue = (reading: EconReading | null) =>
-    indicator && reading ? formatEconValue(indicator, reading.value) : "--";
+    indicator && reading ? formatEconValue(indicator, reading.value) : NA;
 
   return {
     key,
     label,
     cells: [
-      { content: latest?.label ?? "--" },
+      { content: latest?.label ?? NA },
       { content: formatValue(latest) },
       { content: formatValue(prior) },
       { content: formatPercentChange(yearChange), tone: getChangeTone(yearChange) },

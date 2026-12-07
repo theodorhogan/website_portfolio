@@ -1,9 +1,10 @@
 import { useMemo } from "react";
 import { getSeries, type SeriesKey } from "../data/ratesData";
+import { getWeekPoint, type WeekBasis } from "../data/tradingDays";
 import { useNewsletterContext } from "../state/useNewsletterContext";
 import { WEEK_MS } from "../utils/dates";
-import { getChangeTone, getInverseChangeTone } from "../utils/format";
-import { computeNominalChange, computePercentChange, getAlignedPoint, getYearAnchorValue } from "../utils/timeSeries";
+import { NA, getChangeTone, getInverseChangeTone } from "../utils/format";
+import { computeNominalChange, computePercentChange, getYearAnchorValue } from "../utils/timeSeries";
 import { CompactMetricsTable, type CompactMetricsRow } from "./CompactMetricsTable";
 import { PanelShell } from "./PanelShell";
 import "./FedLiquidity.css";
@@ -13,28 +14,30 @@ type LiquidityRowDef = {
   series: SeriesKey;
   /** Balances are in $bn; SOFR is a rate, shown in percent with its changes in basis points. */
   kind: "balance" | "rate";
+  /** The Fed's balance sheet is a weekly release as of Wednesday; RRP and repo are daily and need the Friday; SOFR is published a day late. */
+  basis: WeekBasis;
 };
 
 const ROW_DEFS: LiquidityRowDef[] = [
-  { label: "ON RRP", series: "RRP", kind: "balance" },
-  { label: "REPO", series: "REPO", kind: "balance" },
-  { label: "RESERVES", series: "RESERVES", kind: "balance" },
-  { label: "TGA", series: "TGA", kind: "balance" },
-  { label: "SOMA", series: "SOMA", kind: "balance" },
-  { label: "FED ASSETS", series: "FED_ASSETS", kind: "balance" },
-  { label: "SOFR", series: "SOFR", kind: "rate" },
+  { label: "ON RRP", series: "RRP", kind: "balance", basis: "us_bond" },
+  { label: "REPO", series: "REPO", kind: "balance", basis: "us_bond" },
+  { label: "RESERVES", series: "RESERVES", kind: "balance", basis: "release" },
+  { label: "TGA", series: "TGA", kind: "balance", basis: "release" },
+  { label: "SOMA", series: "SOMA", kind: "balance", basis: "release" },
+  { label: "FED ASSETS", series: "FED_ASSETS", kind: "balance", basis: "release" },
+  { label: "SOFR", series: "SOFR", kind: "rate", basis: "overnight" },
 ];
 
 const balanceFormatter = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 function formatLevel(value: number | null, kind: LiquidityRowDef["kind"], bracket = false) {
-  if (value === null) return "--";
+  if (value === null) return NA;
   const text = kind === "rate" ? value.toFixed(2) : balanceFormatter.format(value);
   return bracket ? `[${text}]` : text;
 }
 
 function formatChange(value: number | null, kind: LiquidityRowDef["kind"]) {
-  if (value === null) return "--";
+  if (value === null) return NA;
   if (kind === "rate") {
     const bps = Math.round(value * 100);
     return `${bps > 0 ? "+" : ""}${bps}bp`;
@@ -44,7 +47,7 @@ function formatChange(value: number | null, kind: LiquidityRowDef["kind"]) {
 }
 
 function formatYtdPercent(change: number | null) {
-  if (change === null) return "--";
+  if (change === null) return NA;
   const percent = Math.round(change * 1000) / 10;
   return `${percent > 0 ? "+" : ""}${percent.toFixed(1)}%`;
 }
@@ -56,10 +59,10 @@ export function FedLiquidity() {
     const activeTime = selected?.sortDate ?? null;
     const activeYear = activeTime !== null ? new Date(activeTime).getUTCFullYear() : null;
 
-    return ROW_DEFS.map(({ label, series: key, kind }) => {
+    return ROW_DEFS.map(({ label, series: key, kind, basis }) => {
       const series = getSeries(key);
-      const thisWeek = activeTime === null ? null : (getAlignedPoint(series, activeTime)?.value ?? null);
-      const lastWeek = activeTime === null ? null : (getAlignedPoint(series, activeTime - WEEK_MS)?.value ?? null);
+      const thisWeek = activeTime === null ? null : (getWeekPoint(series, basis, activeTime)?.value ?? null);
+      const lastWeek = activeTime === null ? null : (getWeekPoint(series, basis, activeTime - WEEK_MS)?.value ?? null);
       const yearStart = activeYear === null ? null : getYearAnchorValue(series, activeYear);
       const delta = computeNominalChange(thisWeek, lastWeek);
       const ytd = computeNominalChange(thisWeek, yearStart);

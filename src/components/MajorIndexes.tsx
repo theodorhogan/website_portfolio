@@ -11,7 +11,7 @@ export function MajorIndexes() {
 
   const rows = useMemo(() => {
     const seriesByTicker = getMajorIndexSeries();
-    return MAJOR_INDEX_ORDER.map((ticker) => buildQuoteRow(ticker, seriesByTicker.get(ticker) ?? [], activeTime));
+    return MAJOR_INDEX_ORDER.map((ticker) => buildQuoteRow(ticker, seriesByTicker.get(ticker), activeTime));
   }, [activeTime]);
 
   return (

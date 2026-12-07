@@ -1,10 +1,11 @@
 import { REAL_TENOR_ORDER, getFiveYearForward, type RealTenorKey } from "../data/ratesData";
+import { getWeekPoint, getWeekPointIndex, type WeekBasis } from "../data/tradingDays";
 import { WEEK_MS } from "../utils/dates";
+import { NA } from "../utils/format";
 import {
   computeNominalChange,
-  getAlignedPoint,
+  findLastIndexAtOrBefore,
   getYearAnchorPoint,
-  resolveAlignedPointIndex,
   type TimedValuePoint,
 } from "../utils/timeSeries";
 
@@ -19,12 +20,15 @@ export type CycleMode = "high" | "low";
 export type CycleSeriesRow = {
   label: string;
   series: readonly TimedValuePoint[];
+  /** The market whose trading days it follows, or `release` for a weekly publication. */
+  basis: WeekBasis;
 };
 
 export type WeekFigures = {
-  /** Index in the series of the active week's point. */
+  /** Index in the series of the active week's point, or of the last one before it: the look-back window ends here. */
   activeIndex: number;
-  current: number;
+  /** Null when the series has no value for the active week; the changes are then null too. */
+  current: number | null;
   lastWeek: number | null;
   yearStart: number | null;
   weekChange: number | null;
@@ -75,21 +79,23 @@ export function getCyclePoint(
 }
 
 /**
- * This week, last week and the year's start for one series, or null when it has no point for the active week.
+ * This week, last week and the year's start for one series, or null when it has not started yet.
  * The changes are computed from the rounded values so they always match the figures shown beside them.
  */
 export function getWeekFigures(
   series: readonly TimedValuePoint[],
+  basis: WeekBasis,
   activeTime: number,
   decimals: number,
 ): WeekFigures | null {
-  const activeIndex = resolveAlignedPointIndex(series, activeTime);
+  const currentIndex = getWeekPointIndex(series, basis, activeTime);
+  const activeIndex = currentIndex >= 0 ? currentIndex : findLastIndexAtOrBefore(series, activeTime);
   if (activeIndex < 0) return null;
 
-  const lastWeekPoint = getAlignedPoint(series, activeTime - WEEK_MS);
+  const lastWeekPoint = getWeekPoint(series, basis, activeTime - WEEK_MS);
   const yearStartPoint = getYearAnchorPoint(series, new Date(activeTime).getUTCFullYear());
 
-  const current = roundTo(series[activeIndex].value, decimals);
+  const current = currentIndex >= 0 ? roundTo(series[currentIndex].value, decimals) : null;
   const lastWeek = lastWeekPoint ? roundTo(lastWeekPoint.value, decimals) : null;
   const yearStart = yearStartPoint ? roundTo(yearStartPoint.value, decimals) : null;
   const weekChange = computeNominalChange(current, lastWeek);
@@ -108,21 +114,21 @@ export function getWeekFigures(
 /** The rows of a real-curve table: its five tenors, then the 5-year rate five years forward. */
 export function getCurveRows(curve: ReadonlyMap<RealTenorKey, TimedValuePoint[]>): CycleSeriesRow[] {
   return [
-    ...REAL_TENOR_ORDER.map((tenor) => ({ label: tenor, series: curve.get(tenor) ?? [] })),
-    { label: "5Y5Y FWD", series: getFiveYearForward(curve) },
+    ...REAL_TENOR_ORDER.map((tenor) => ({ label: tenor, series: curve.get(tenor) ?? [], basis: "us_bond" as const })),
+    { label: "5Y5Y FWD", series: getFiveYearForward(curve), basis: "us_bond" },
   ];
 }
 
-/** `4.25`, `98bp`, or `[4.25]` for a previous-week figure; `--` when missing. */
+/** `4.25`, `98bp`, or `[4.25]` for a previous-week figure; `NA` when missing. */
 export function formatFigure(value: number | null, decimals: number, suffix = "", bracketed = false) {
-  if (value === null) return "--";
+  if (value === null) return NA;
   const text = `${value.toFixed(decimals)}${suffix}`;
   return bracketed ? `[${text}]` : text;
 }
 
 /** `+0.05`, `-9bp`; a flat change carries no sign. */
 export function formatFigureChange(value: number | null, decimals: number, suffix = "") {
-  if (value === null) return "--";
+  if (value === null) return NA;
   if (Math.abs(value) < 0.00005) return formatFigure(0, decimals, suffix);
   return `${value > 0 ? "+" : ""}${formatFigure(value, decimals, suffix)}`;
 }

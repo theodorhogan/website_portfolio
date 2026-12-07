@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import { getEffrSeries, getFedFuturesSnapshots } from "../data/ratesData";
+import { getWeekPoint } from "../data/tradingDays";
 import { useNewsletterContext } from "../state/useNewsletterContext";
-import { getInverseChangeTone } from "../utils/format";
-import { getAlignedPoint } from "../utils/timeSeries";
+import { NA, getInverseChangeTone } from "../utils/format";
 import { CompactMetricsTable, type CompactMetricsRow } from "./CompactMetricsTable";
 import { PanelShell } from "./PanelShell";
 
@@ -47,12 +47,12 @@ function parseZqTickerMonthYear(ticker: string) {
 }
 
 function formatRate(value: number | null) {
-  if (value === null) return "--";
+  if (value === null) return NA;
   return value.toFixed(2);
 }
 
 function formatBps(value: number | null) {
-  if (value === null) return "--";
+  if (value === null) return NA;
   const rounded = Math.round(value * 10) / 10;
   const sign = rounded > 0 ? "+" : "";
   return `${sign}${rounded.toFixed(1)}bp`;
@@ -82,8 +82,8 @@ export function QuartlyCuts() {
       };
     }
 
-    const alignedEffr = getAlignedPoint(getEffrSeries(), activeTime)?.value ?? null;
-    const snapshot = getAlignedPoint(getFedFuturesSnapshots(), activeTime);
+    const alignedEffr = getWeekPoint(getEffrSeries(), "overnight", activeTime)?.value ?? null;
+    const snapshot = getWeekPoint(getFedFuturesSnapshots(), "us", activeTime);
     const quarterSequence = getQuarterSequence(activeTime);
 
     const futuresRateByMonthYear = new Map<string, number>();

@@ -1,11 +1,12 @@
 import { useMemo } from "react";
 import { lazy, type NullablePoint } from "../data/csvStore";
-import { getCloseSeries, getInstrumentsByGroup, type Instrument } from "../data/equityData";
+import { getCloseSeries, getContractWeekAgo, getInstrumentsByGroup, type Instrument } from "../data/equityData";
 import { getNullableSeries } from "../data/ratesData";
+import { getWeekPoint, type Market } from "../data/tradingDays";
 import { useNewsletterContext } from "../state/useNewsletterContext";
 import { WEEK_MS } from "../utils/dates";
 import { formatPercentChange, formatPrice, getChangeTone, type ChangeTone } from "../utils/format";
-import { computePercentChange, getAlignedPoint, getYearAnchorPoint } from "../utils/timeSeries";
+import { computePercentChange, getYearAnchorPoint } from "../utils/timeSeries";
 import { PanelShell } from "./PanelShell";
 import "./Commodities.css";
 
@@ -13,6 +14,9 @@ type Contract = {
   ticker: string;
   name: string;
   series: readonly NullablePoint[];
+  market: Market;
+  /** Priced from single futures contracts, so last week's price comes from the same contract. */
+  byContract: boolean;
 };
 
 type ContractGroup = {
@@ -30,8 +34,8 @@ type ContractRow = {
   ytdTone: ChangeTone;
 };
 
-function toContract({ ticker, name }: Instrument): Contract {
-  return { ticker, name, series: getCloseSeries(ticker) };
+function toContract({ ticker, name, group, market }: Instrument): Contract {
+  return { ticker, name, series: getCloseSeries(ticker), market, byContract: group === "commodity" };
 }
 
 const getContractGroups = lazy((): ContractGroup[] => {
@@ -39,7 +43,13 @@ const getContractGroups = lazy((): ContractGroup[] => {
   const inSection = (section: string) =>
     commodities.filter((instrument) => instrument.section === section).map(toContract);
   // Uranium is a weekly series with NA rows, kept outside the daily closes.
-  const uranium: Contract = { ticker: "UX", name: "Uranium", series: getNullableSeries("UX") };
+  const uranium: Contract = {
+    ticker: "UX",
+    name: "Uranium",
+    series: getNullableSeries("UX"),
+    market: "us",
+    byContract: false,
+  };
 
   return [
     { label: "Metals", contracts: [...inSection("metals"), uranium] },
@@ -49,11 +59,13 @@ const getContractGroups = lazy((): ContractGroup[] => {
   ];
 });
 
-/** An NA row is the week's point: it shows `NA` and has no changes, rather than falling back to an older value. */
-function buildRow({ ticker, name, series }: Contract, activeTime: number | null): ContractRow {
-  const point = activeTime !== null ? getAlignedPoint(series, activeTime) : null;
+/** A week without a price from its last trading day shows `NA`, and so does every change that needs it. */
+function buildRow({ ticker, name, series, market, byContract }: Contract, activeTime: number | null): ContractRow {
+  const point = activeTime !== null ? getWeekPoint(series, market, activeTime) : null;
   const last = point?.value ?? null;
-  const lastWeek = activeTime !== null ? (getAlignedPoint(series, activeTime - WEEK_MS)?.value ?? null) : null;
+  const contractWeekAgo = byContract && point ? getContractWeekAgo(ticker, point.time) : undefined;
+  const priceWeekAgo = activeTime !== null ? (getWeekPoint(series, market, activeTime - WEEK_MS)?.value ?? null) : null;
+  const lastWeek = contractWeekAgo === undefined ? priceWeekAgo : contractWeekAgo;
   const yearStart =
     activeTime !== null ? (getYearAnchorPoint(series, new Date(activeTime).getUTCFullYear())?.value ?? null) : null;
   const weekChange = computePercentChange(last, lastWeek);
@@ -62,7 +74,7 @@ function buildRow({ ticker, name, series }: Contract, activeTime: number | null)
   return {
     ticker,
     name,
-    last: point !== null && point.value === null ? "NA" : formatPrice(last),
+    last: formatPrice(last),
     weekChange: formatPercentChange(weekChange),
     weekTone: getChangeTone(weekChange),
     ytdChange: formatPercentChange(ytdChange),

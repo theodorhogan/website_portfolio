@@ -1,9 +1,10 @@
 import { Fragment, useMemo } from "react";
-import { INDUSTRIES, getIndustrySeries, type PricePoint } from "../data/equityData";
+import { INDUSTRIES, getIndustrySeries, type QuotedSeries } from "../data/equityData";
+import { getWeekPoint } from "../data/tradingDays";
 import { useNewsletterContext } from "../state/useNewsletterContext";
 import { WEEK_MS } from "../utils/dates";
-import { formatPercentChange, formatPrice, getChangeTone, type ChangeTone } from "../utils/format";
-import { computePercentChange, getAlignedPoint } from "../utils/timeSeries";
+import { NA, formatPercentChange, formatPrice, getChangeTone, type ChangeTone } from "../utils/format";
+import { computePercentChange } from "../utils/timeSeries";
 import { PanelShell } from "./PanelShell";
 import "./IndustryOverview.css";
 
@@ -16,26 +17,28 @@ type RegionMetrics = {
 };
 
 const EMPTY_METRICS: RegionMetrics = {
-  price: "--",
-  weekChange: "--",
+  price: NA,
+  weekChange: NA,
   weekTone: "neutral",
-  lastWeekChange: "--",
+  lastWeekChange: NA,
   lastWeekTone: "neutral",
 };
 
 const REGIONS = ["us", "eu"] as const;
 
-function computeRegionMetrics(series: PricePoint[], activeTime: number | null): RegionMetrics {
-  const current = activeTime === null ? null : getAlignedPoint(series, activeTime);
-  if (activeTime === null || !current) return EMPTY_METRICS;
+/** Each figure is NA when a close it needs is not from its week's last trading day. */
+function computeRegionMetrics(series: QuotedSeries | null, activeTime: number | null): RegionMetrics {
+  if (activeTime === null || !series) return EMPTY_METRICS;
 
-  const lastWeek = getAlignedPoint(series, activeTime - WEEK_MS)?.value ?? null;
-  const twoWeeks = getAlignedPoint(series, activeTime - 2 * WEEK_MS)?.value ?? null;
-  const weekChange = computePercentChange(current.value, lastWeek);
+  const { points, market } = series;
+  const current = getWeekPoint(points, market, activeTime)?.value ?? null;
+  const lastWeek = getWeekPoint(points, market, activeTime - WEEK_MS)?.value ?? null;
+  const twoWeeks = getWeekPoint(points, market, activeTime - 2 * WEEK_MS)?.value ?? null;
+  const weekChange = computePercentChange(current, lastWeek);
   const lastWeekChange = computePercentChange(lastWeek, twoWeeks);
 
   return {
-    price: formatPrice(current.value),
+    price: formatPrice(current),
     weekChange: formatPercentChange(weekChange),
     weekTone: getChangeTone(weekChange),
     lastWeekChange: formatPercentChange(lastWeekChange, true),
@@ -54,8 +57,8 @@ export function IndustryOverview() {
       return {
         id: industry.id,
         label: industry.label,
-        us: computeRegionMetrics(series?.us ?? [], activeTime),
-        eu: computeRegionMetrics(series?.eu ?? [], activeTime),
+        us: computeRegionMetrics(series?.us ?? null, activeTime),
+        eu: computeRegionMetrics(series?.eu ?? null, activeTime),
       };
     });
   }, [activeTime]);

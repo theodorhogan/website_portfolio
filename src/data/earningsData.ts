@@ -2,8 +2,9 @@ import earningsCalendarJson from "../content/data/earnings-calendar.json?raw";
 import earningsJson from "../content/data/earnings.json?raw";
 import indexPeCsv from "../content/data/index-pe.csv?raw";
 import { parseIsoDateToUtcTime } from "../utils/dates";
-import { getAlignedPoint } from "../utils/timeSeries";
+import { NA } from "../utils/format";
 import { lazy, parseLongSeries, type NullablePoint } from "./csvStore";
+import { getWeekPoint } from "./tradingDays";
 
 /**
  * Earnings datasets: weekly forward P/E per index, the season figures and
@@ -105,11 +106,10 @@ export function getForwardPeSeries(ticker: ForwardPeKey): NullablePoint[] {
 
 /** The forward P/E of `ticker` for the week of `time`. */
 export function getForwardPe(ticker: ForwardPeKey, time: number): ForwardPeReading {
-  return getAlignedPoint(getForwardPeSeries(ticker), time);
+  return getWeekPoint(getForwardPeSeries(ticker), "us", time);
 }
 
-/** `16.98`, `NA` for a week whose row is blank, `--` when there is no row. */
+/** `16.98`, or `NA` for a week without a value. */
 export function formatForwardPe(reading: ForwardPeReading) {
-  if (!reading) return "--";
-  return reading.value === null ? "NA" : reading.value.toFixed(2);
+  return reading === null || reading.value === null ? NA : reading.value.toFixed(2);
 }

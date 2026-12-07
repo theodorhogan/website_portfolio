@@ -80,6 +80,15 @@ export function getWeekFridayUtc(time: number) {
   return startOfWeekUtc(time) + 4 * DAY_MS;
 }
 
+/**
+ * UTC-midnight timestamp of the Friday a bulletin dated `time` is about: the last one on or before
+ * it, or the next day for a Thursday bulletin (the Friday is then a holiday).
+ */
+export function getClosingFridayUtc(time: number) {
+  const friday = getWeekFridayUtc(time + DAY_MS);
+  return friday <= time + DAY_MS ? friday : friday - WEEK_MS;
+}
+
 /** `13-NOV-26` */
 export function formatDayMonthYear(time: number) {
   const date = new Date(time);

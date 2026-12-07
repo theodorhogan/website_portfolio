@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { getFedWatchWeeks } from "../data/fedWatchData";
+import { getWeekPoint } from "../data/tradingDays";
 import { useNewsletterContext } from "../state/useNewsletterContext";
 import { DAY_MS, WEEK_MS, formatDayMonthYear } from "../utils/dates";
 import type { ChangeTone } from "../utils/format";
-import { getAlignedPoint } from "../utils/timeSeries";
 import { PanelShell } from "./PanelShell";
 import "./FedWatch.css";
 
@@ -41,11 +41,11 @@ export function FedWatch() {
     if (activeTime === null) return null;
 
     const weeks = getFedWatchWeeks();
-    const week = getAlignedPoint(weeks, activeTime);
+    const week = getWeekPoint(weeks, "us", activeTime);
     if (!week) return null;
 
     // Last week's odds are only comparable when they were for the same meeting.
-    const weekEarlier = getAlignedPoint(weeks, activeTime - WEEK_MS);
+    const weekEarlier = getWeekPoint(weeks, "us", activeTime - WEEK_MS);
     const lastWeek = weekEarlier?.meeting === week.meeting ? weekEarlier : null;
 
     // Hold always shows; another outcome only when it is priced this week or was last week.
@@ -115,7 +115,7 @@ export function FedWatch() {
           </table>
         </>
       ) : (
-        <p className="fed-watch__empty">No Fed Watch data for the selected week.</p>
+        <p className="fed-watch__empty">NA: no rates from the last trading day of this week.</p>
       )}
     </PanelShell>
   );

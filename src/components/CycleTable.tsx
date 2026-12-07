@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useNewsletterContext } from "../state/useNewsletterContext";
 import { formatDayMonthYear } from "../utils/dates";
-import { getInverseChangeTone } from "../utils/format";
+import { NA, getInverseChangeTone } from "../utils/format";
 import { CompactMetricsTable, type CompactMetricsColumn, type CompactMetricsRow } from "./CompactMetricsTable";
 import {
   DEFAULT_CYCLE_MONTHS,
@@ -47,8 +47,9 @@ export function CycleTable({ badge, ariaLabel, rowHeaderLabel, rows, decimals, s
   // that would otherwise decide which of two equal prints is the cycle extreme.
   const roundedRows = useMemo(
     () =>
-      rows.map(({ label, series }) => ({
+      rows.map(({ label, series, basis }) => ({
         label,
+        basis,
         series: series.map((point) => ({ time: point.time, value: roundTo(point.value, decimals) })),
       })),
     [rows, decimals],
@@ -57,8 +58,8 @@ export function CycleTable({ badge, ariaLabel, rowHeaderLabel, rows, decimals, s
   const tableRows = useMemo<CompactMetricsRow[]>(() => {
     const cycleMonths = clampCycleMonths(Number(cycleMonthsInput));
 
-    return roundedRows.map(({ label, series }) => {
-      const figures = activeTime !== null ? getWeekFigures(series, activeTime, decimals) : null;
+    return roundedRows.map(({ label, series, basis }) => {
+      const figures = activeTime !== null ? getWeekFigures(series, basis, activeTime, decimals) : null;
       const cyclePoint =
         activeTime !== null && figures
           ? getCyclePoint(series, figures.activeIndex, cycleMode, cycleMonths, activeTime)
@@ -70,7 +71,7 @@ export function CycleTable({ badge, ariaLabel, rowHeaderLabel, rows, decimals, s
         key: label,
         label,
         cells: [
-          { content: cyclePoint ? formatDayMonthYear(cyclePoint.time) : "--", className: "cycle-table__date" },
+          { content: cyclePoint ? formatDayMonthYear(cyclePoint.time) : NA, className: "cycle-table__date" },
           { content: formatFigure(cyclePoint?.value ?? null, decimals, suffix) },
           { content: formatFigure(figures?.current ?? null, decimals, suffix) },
           { content: formatFigure(figures?.lastWeek ?? null, decimals, suffix, true) },

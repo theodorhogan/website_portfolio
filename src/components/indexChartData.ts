@@ -1,9 +1,12 @@
 import type { BusinessDay, CandlestickData, LineData } from "lightweight-charts";
 import indexOhlcCsv from "../content/data/index-ohlc.csv?raw";
 import { lazy } from "../data/csvStore";
+import { getQuotedSeries } from "../data/equityData";
 import { getEarningsWeeks, getForwardPe, type ForwardPeKey, type ForwardPeReading } from "../data/earningsData";
+import { getWeekPointIndex } from "../data/tradingDays";
 import { parseCsvRows, parseNumberCell } from "../utils/csv";
-import { DAY_MS, WEEK_MS, parseIsoDateToUtcTime } from "../utils/dates";
+import { DAY_MS, WEEK_MS, getClosingFridayUtc, parseIsoDateToUtcTime } from "../utils/dates";
+import { NA } from "../utils/format";
 import { findLastIndexAtOrBefore, getAlignedPoint, type TimedValuePoint } from "../utils/timeSeries";
 
 export type IndexKey = "SPX" | "NDX" | "STOXX600";
@@ -21,6 +24,7 @@ type IndexChartDataset = {
   /** 50- and 200-day simple moving averages of the close, for the charted window. */
   movingAverage50: LineData<BusinessDay>[];
   movingAverage200: LineData<BusinessDay>[];
+  /** The week's close and its averages; null when the last bar is not from the week's last trading day. */
   latestClose: number | null;
   latestTimeMs: number | null;
   latestMovingAverage50: number | null;
@@ -111,16 +115,17 @@ const getIndexBars = lazy(() => {
   );
 });
 
-/** One year of daily candles ending at the last bar on or before `activeTimeMs`, with its averages and context. */
+/** One year of daily candles ending at the close of the week `activeTimeMs` is about, with its averages and context. */
 export function getIndexChartDataset(index: IndexKey, activeTimeMs: number): IndexChartDataset {
   const dataset = getIndexBars().get(index);
   if (!dataset || dataset.bars.length === 0) return EMPTY_DATASET;
 
   const { bars, average50, average200 } = dataset;
   // Before the first bar there is nothing to end on, so fall back to the first one.
-  const endpointIndex = Math.max(findLastIndexAtOrBefore(bars, activeTimeMs), 0);
+  const endpointIndex = Math.max(findLastIndexAtOrBefore(bars, getClosingFridayUtc(activeTimeMs)), 0);
   const endpoint = bars[endpointIndex];
   const windowStart = endpoint.time - YEAR_WINDOW_MS;
+  const hasWeekClose = getWeekPointIndex(bars, getQuotedSeries(index).market, activeTimeMs) === endpointIndex;
 
   const candles: CandlestickData<BusinessDay>[] = [];
   const movingAverage50: LineData<BusinessDay>[] = [];
@@ -152,10 +157,10 @@ export function getIndexChartDataset(index: IndexKey, activeTimeMs: number): Ind
     candles,
     movingAverage50,
     movingAverage200,
-    latestClose: endpoint.close,
-    latestTimeMs: endpoint.time,
-    latestMovingAverage50: average50[endpointIndex],
-    latestMovingAverage200: average200[endpointIndex],
+    latestClose: hasWeekClose ? endpoint.close : null,
+    latestTimeMs: hasWeekClose ? endpoint.time : null,
+    latestMovingAverage50: hasWeekClose ? average50[endpointIndex] : null,
+    latestMovingAverage200: hasWeekClose ? average200[endpointIndex] : null,
     allTimeHigh,
     currentPe: getForwardPe(index as ForwardPeKey, activeDay),
     lastWeekPe: getForwardPe(index as ForwardPeKey, activeDay - WEEK_MS),
@@ -171,5 +176,5 @@ const subtitleDateFormatter = new Intl.DateTimeFormat("en-US", {
 });
 
 export function formatChartSubtitleDate(timeMs: number | null) {
-  return timeMs === null ? "--" : subtitleDateFormatter.format(new Date(timeMs));
+  return timeMs === null ? NA : subtitleDateFormatter.format(new Date(timeMs));
 }

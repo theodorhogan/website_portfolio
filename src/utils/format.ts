@@ -23,15 +23,18 @@ export function getInverseChangeTone(change: number | null): ChangeTone {
   return change < 0 ? "positive" : "negative";
 }
 
-/** `1,234.56`, or `--` when missing. */
+/** What every panel shows for a value it does not have. */
+export const NA = "NA";
+
+/** `1,234.56`, or `NA` when missing. */
 export function formatPrice(price: number | null) {
-  if (price === null || Number.isNaN(price)) return "--";
+  if (price === null || Number.isNaN(price)) return NA;
   return priceFormatter.format(price);
 }
 
-/** Fractional change (0.0123) -> `+1.23%`, optionally wrapped as `[+1.23%]`; `--` when there is nothing to compare. */
+/** Fractional change (0.0123) -> `+1.23%`, optionally wrapped as `[+1.23%]`; `NA` when either side is missing. */
 export function formatPercentChange(change: number | null, bracketed = false) {
-  if (change === null) return "--";
+  if (change === null) return NA;
   const base = isFlat(change) ? "0.00%" : `${change > 0 ? "+" : ""}${(change * 100).toFixed(2)}%`;
   return bracketed ? `[${base}]` : base;
 }

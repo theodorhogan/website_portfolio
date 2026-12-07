@@ -1,8 +1,9 @@
 import { useMemo } from "react";
 import { TREASURY_INSTRUMENT_ORDER, getTreasurySeries, type TreasuryInstrumentKey } from "../data/ratesData";
 import { useNewsletterContext } from "../state/useNewsletterContext";
+import { getWeekPoint } from "../data/tradingDays";
 import { WEEK_MS, formatDayMonthYear } from "../utils/dates";
-import { getAlignedPoint } from "../utils/timeSeries";
+import { NA } from "../utils/format";
 import { CurvePlot } from "./CurvePlot";
 import { buildLinePath, buildYTicks, getPaddedDomain } from "./curveChartUtils";
 import { DURATION_CHART_HEIGHT, DURATION_CHART_MARGIN, DURATION_CHART_WIDTH } from "./durationChartConfig";
@@ -61,18 +62,18 @@ const IDX_3M = TREASURY_INSTRUMENT_ORDER.indexOf("US3M");
 const IDX_2Y = TREASURY_INSTRUMENT_ORDER.indexOf("US2Y");
 const IDX_10Y = TREASURY_INSTRUMENT_ORDER.indexOf("US10Y");
 
-/** Curve values for each tenor as of `targetTime`, plus the date they were actually printed. */
+/** The curve of the week of `targetTime` and the day it was printed; no values and `NA` without one from the last trading day. */
 function resolveCurve(targetTime: number) {
   const seriesByTicker = getTreasurySeries();
   let printTime: number | null = null;
 
   const values = TREASURY_INSTRUMENT_ORDER.map((ticker) => {
-    const point = getAlignedPoint(seriesByTicker.get(ticker) ?? [], targetTime);
+    const point = getWeekPoint(seriesByTicker.get(ticker) ?? [], "us_bond", targetTime);
     if (point && printTime === null) printTime = point.time;
     return point ? point.value : null;
   });
 
-  return { values, label: formatDayMonthYear(printTime ?? targetTime) };
+  return { values, label: printTime === null ? NA : formatDayMonthYear(printTime) };
 }
 
 function getSlopeTone(value: number) {
@@ -323,7 +324,7 @@ export function YieldCurveGraph() {
             xTickClassName="yield-curve__xTick"
           />
         ) : (
-          <div className="yield-curve__empty">No aligned Treasury data for the selected week.</div>
+          <div className="yield-curve__empty">NA: no Treasury curve from the last trading day of this week.</div>
         )}
     </PanelShell>
   );

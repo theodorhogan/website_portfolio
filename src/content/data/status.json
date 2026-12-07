@@ -1,6 +1,12 @@
 {
-  "generated": "2026-12-05T09:16:23Z",
+  "generated": "2026-12-07T15:19:49Z",
   "datasets": [
+    {
+      "file": "trading-days.csv",
+      "asOf": "2026-12-04",
+      "source": "holiday rules",
+      "held": []
+    },
     {
       "file": "instruments.csv",
       "asOf": "2026-12-04",
@@ -10,7 +16,13 @@
     {
       "file": "closes-daily.csv",
       "asOf": "2026-12-04",
-      "source": "yahoo; MSCI, R2000: backfill, factset; filled in from the workbook",
+      "source": "yahoo; MSCI, R2000: backfill, factset; some days: factset",
+      "held": []
+    },
+    {
+      "file": "commodity-contracts.csv",
+      "asOf": "2026-12-04",
+      "source": "yahoo",
       "held": []
     },
     {
@@ -21,20 +33,20 @@
     },
     {
       "file": "treasury-nominal.csv",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "source": "treasury.gov",
       "held": []
     },
     {
       "file": "treasury-real.csv",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "source": "treasury.gov",
       "held": []
     },
     {
       "file": "series.csv",
       "asOf": "2026-12-04",
-      "source": ", backfill, factset, fred",
+      "source": ", backfill, factset, fred, nyfed",
       "held": []
     },
     {

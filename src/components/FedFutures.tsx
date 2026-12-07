@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import { getFedFuturesSnapshots } from "../data/ratesData";
+import { getWeekPoint } from "../data/tradingDays";
 import { useNewsletterContext } from "../state/useNewsletterContext";
 import { WEEK_MS, formatDayMonthYear } from "../utils/dates";
-import { getAlignedPoint } from "../utils/timeSeries";
 import { CurvePlot } from "./CurvePlot";
 import { buildLinePath, buildYTicks } from "./curveChartUtils";
 import {
@@ -57,7 +57,7 @@ export function FedFutures() {
       };
     }
 
-    const snapshot = getAlignedPoint(getFedFuturesSnapshots(), activeTime);
+    const snapshot = getWeekPoint(getFedFuturesSnapshots(), "us", activeTime);
     if (!snapshot) {
       return {
         hasData: false,
@@ -74,7 +74,7 @@ export function FedFutures() {
 
     // Week-ago prices are matched by contract month, not by position: when the front contract
     // expires every sequence number shifts, so position 1 would compare two different months.
-    const weekAgo = getAlignedPoint(getFedFuturesSnapshots(), activeTime - WEEK_MS);
+    const weekAgo = getWeekPoint(getFedFuturesSnapshots(), "us", activeTime - WEEK_MS);
     const previousSnapshot = weekAgo && weekAgo.time < snapshot.time ? weekAgo : null;
     const previousPriceByTicker = new Map(
       (previousSnapshot?.contracts ?? []).map((contract) => [contract.ticker.toUpperCase(), contract.price]),
@@ -246,7 +246,7 @@ export function FedFutures() {
             xTickClassName="fed-futures__xTick"
           />
         ) : (
-          <div className="fed-futures__empty">No aligned ZQ data for the selected week.</div>
+          <div className="fed-futures__empty">NA: no futures prices from the last trading day of this week.</div>
         )}
     </PanelShell>
   );

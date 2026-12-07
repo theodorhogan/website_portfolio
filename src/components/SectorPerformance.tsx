@@ -10,9 +10,10 @@ import {
   YAxis,
 } from "recharts";
 import { INDUSTRIES, getIndustrySeries, type RegionKey } from "../data/equityData";
+import { getWeekPoint } from "../data/tradingDays";
 import { useNewsletterContext } from "../state/useNewsletterContext";
 import { WEEK_MS } from "../utils/dates";
-import { computePercentChange, getAlignedPoint } from "../utils/timeSeries";
+import { computePercentChange } from "../utils/timeSeries";
 import { PanelShell } from "./PanelShell";
 import "./SectorPerformance.css";
 
@@ -26,7 +27,7 @@ function formatPercent(value: number) {
   return `${value > 0 ? "+" : ""}${value.toFixed(2)}%`;
 }
 
-/** Week-on-week % change per sector, best first. Sectors without both data points are left out. */
+/** Week-on-week % change per sector, best first. Sectors without both weeks' closes are left out. */
 function buildRegionRows(activeTime: number | null, region: RegionKey) {
   if (activeTime === null) return [];
 
@@ -34,9 +35,11 @@ function buildRegionRows(activeTime: number | null, region: RegionKey) {
   const rows: SectorBarRow[] = [];
 
   for (const industry of INDUSTRIES) {
-    const series = seriesById.get(industry.id)?.[region] ?? [];
-    const current = getAlignedPoint(series, activeTime)?.value ?? null;
-    const prior = getAlignedPoint(series, activeTime - WEEK_MS)?.value ?? null;
+    const series = seriesById.get(industry.id)?.[region];
+    if (!series) continue;
+
+    const current = getWeekPoint(series.points, series.market, activeTime)?.value ?? null;
+    const prior = getWeekPoint(series.points, series.market, activeTime - WEEK_MS)?.value ?? null;
     const change = computePercentChange(current, prior);
     if (change !== null) {
       rows.push({ id: industry.id, label: industry.shortLabel, change: change * 100 });

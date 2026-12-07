@@ -1,9 +1,10 @@
 import { useMemo } from "react";
 import { getTreasurySeries, type TreasuryInstrumentKey } from "../data/ratesData";
 import { useNewsletterContext } from "../state/useNewsletterContext";
+import { getWeekPoint } from "../data/tradingDays";
 import { WEEK_MS } from "../utils/dates";
-import { getChangeTone } from "../utils/format";
-import { getAlignedPoint, getYearAnchorValue } from "../utils/timeSeries";
+import { NA, getChangeTone } from "../utils/format";
+import { getYearAnchorValue } from "../utils/timeSeries";
 import { CompactMetricsTable, type CompactMetricsRow } from "./CompactMetricsTable";
 import { PanelShell } from "./PanelShell";
 
@@ -24,8 +25,8 @@ const SLOPE_DEFS: Array<{ ticker: string; left: TreasuryInstrumentKey; right: Tr
 function getSlopeValue(leftTicker: TreasuryInstrumentKey, rightTicker: TreasuryInstrumentKey, targetTime: number) {
   const leftSeries = getTreasurySeries().get(leftTicker) ?? [];
   const rightSeries = getTreasurySeries().get(rightTicker) ?? [];
-  const left = getAlignedPoint(leftSeries, targetTime);
-  const right = getAlignedPoint(rightSeries, targetTime);
+  const left = getWeekPoint(leftSeries, "us_bond", targetTime);
+  const right = getWeekPoint(rightSeries, "us_bond", targetTime);
   if (!left || !right) return null;
   return right.value - left.value;
 }
@@ -40,7 +41,7 @@ function getSlopeYearAnchor(leftTicker: TreasuryInstrumentKey, rightTicker: Trea
 }
 
 function formatBps(value: number | null, bracket = false, showPositiveSign = false) {
-  if (value === null) return "--";
+  if (value === null) return NA;
   const bps = Math.round(value * 100);
   const sign = showPositiveSign && bps > 0 ? "+" : "";
   const text = `${sign}${bps}bp`;

@@ -16,7 +16,7 @@ export function FullWatchlist() {
     const watchlist = getWatchlistSeries();
     return watchlist
       .tickersAt(activeTime)
-      .map((ticker) => buildQuoteRow(ticker, watchlist.seriesByTicker.get(ticker) ?? [], activeTime));
+      .map((ticker) => buildQuoteRow(ticker, watchlist.seriesByTicker.get(ticker), activeTime));
   }, [activeTime]);
 
   return (

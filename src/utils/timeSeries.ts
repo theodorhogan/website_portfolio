@@ -37,7 +37,8 @@ export function findLastIndexAtOrBefore(points: readonly TimedPoint[], targetTim
 }
 
 /**
- * Week-aware alignment of a series to a target date.
+ * Week-aware alignment of a series to a target date. For releases only: prices go through
+ * `getWeekPoint` in `src/data/tradingDays.ts`, which never accepts an older day.
  *
  * Picks the most recent point that is not after the target, and accepts it
  * when it falls in the target's ISO week or within `maxGapDays` of the target.

@@ -2,13 +2,20 @@
 
 Written by the data pipeline (`C:\dev\terminal-data`, `.\run weekly`); do not edit these files by hand. The full contract
 is section 6.4 of `C:\dev\terminal-data\PLAN.md`, and section 6.2 there describes how each panel uses the data. This
-file sums up the conventions and what changed in **v1.1 (28 Nov 2026)**, with the reasons.
+file sums up the conventions and what changed in **v1.1 (28 Nov 2026)** and **v1.2 (7 Dec 2026)**, with the reasons.
 
 ## Conventions
 
 - ISO dates (`YYYY-MM-DD`). Every file is cut at the bulletin Friday it was built for: nothing is dated after it.
 - Weekly rows are dated on the week's last US trading day: the Friday, or the Thursday when Friday is a market holiday.
-- The site's lookup rule applies everywhere: the last point on or before the active date, if no more than 21 days old.
+- **Prices: the week's last trading day or NA (v1.2).** A price counts for a week only if it is from that week's last
+  trading day in its market (`trading-days.csv`). Otherwise show **NA** for it and for every change that needs it. Use
+  `getWeekPoint` in `src/data/tradingDays.ts`.
+- **EFFR and SOFR: the last rate published before the weekend (v1.2).** A day's rate comes out on the next business
+  day. The week's rate is the one of the business day before the week's last bond-market day, normally Thursday's.
+  The file keeps every daily rate; the site picks the day. In `getWeekPoint` that is the basis `overnight`.
+- Economic data and weekly releases use the lookup rule: the last point on or before the active date, if no more than
+  21 days old. In `getWeekPoint` that is the basis `release`.
 - **A blank cell means "no value", never 0.**
 - **NA rows (v1.1).** Some weekly series have a row for every Friday from 2026-01-02, with a blank value in the weeks
   without data. Under the lookup rule that blank row is the week's point, so show **NA** for that week. Do not fall
@@ -31,8 +38,10 @@ file sums up the conventions and what changed in **v1.1 (28 Nov 2026)**, with th
 
 | File | Layout | Notes |
 |---|---|---|
-| `instruments.csv` | `ticker,name,group,section,region,order,added,removed` | One row per column of `closes-daily.csv`. A stock is listed in a week only if `added` ≤ that week < `removed` |
+| `trading-days.csv` | `friday,us,us_bond,xetra,euronext,stoxx,london,tokyo` | The last day each market was open in the week of that Friday |
+| `instruments.csv` | `ticker,name,group,section,region,order,added,removed,market` | One row per column of `closes-daily.csv`. A stock is listed in a week only if `added` ≤ that week < `removed`. `market` is a column of `trading-days.csv`, or `always` (crypto) |
 | `closes-daily.csv` | `date,<TICKER>,...` | Daily closes from 2024-01-01. MSCI and R2000 only on weekly capture dates |
+| `commodity-contracts.csv` | `date,ticker,contract,weekAgo` | From 2026-11-27: the futures contract behind a commodity's close that day, and the same contract's price a week earlier |
 | `index-ohlc.csv` | `date,ticker,open,high,low,close` | SPX, NDX, STOXX600 from 2015. open/high/low blank on a few old bars |
 | `treasury-nominal.csv`, `treasury-real.csv` | `date,<tenor>,...` | Daily from 2022, percent |
 | `series.csv` | `date,key,value,source` | One number per date: spreads in bp from 27 Nov 2023, rates in %, Fed liquidity in $bn, Bund, Gilt, `UX` (NA rows) |
@@ -42,7 +51,19 @@ file sums up the conventions and what changed in **v1.1 (28 Nov 2026)**, with th
 | `econ-us.json` | `{"region", "indicators", "gdpnow"}` | Every value with its publication and revision dates |
 | `earnings.json` | `{"weeks": [...]}` | Season figures and comment per week, from the LSEG reports |
 | `earnings-calendar.json` | `{"weeks": [{"week", "rows"}]}` | Companies reporting in the week after each bulletin Friday |
-| `status.json` | `{"generated", "datasets"}` | Freshness per file; `held` lists what kept last week's value |
+| `status.json` | `{"generated", "datasets"}` | Freshness per file; `held` lists what its source did not deliver |
+
+## What changed in v1.2, and why
+
+- **NA instead of an older price.** The 21-day lookup showed Thursday's yields as Friday's without saying so.
+  *Why:* a weekly change is only right if both prices are weekly closes (owner).
+- **Commodities: the settlement of the most traded contract**, from 23 Nov 2026. For the weekly change use `weekAgo`,
+  never the close a week earlier: that can be another contract.
+  *Why:* Yahoo's continuous series follows the nearest contract until it expires, and its jumps to the next contract
+  looked like price moves. Natural gas showed +2.4% for 27 Nov 2026; the contract itself fell 6.9%. Weeks before that
+  still have this flaw, because expired contracts cannot be fetched.
+- **SOMA: the New York Fed's total** for the whole history. FRED's series adds the TIPS' inflation compensation.
+- **STOXX 600 on 2 Jan and 1 May 2026** comes from the old FactSet files: Yahoo has no bar on Swiss holidays.
 
 ## What changed in v1.1, and why
 
@@ -69,6 +90,9 @@ file sums up the conventions and what changed in **v1.1 (28 Nov 2026)**, with th
 
 ## Known limits (accepted by the owner)
 
+- **EFFR and SOFR** shown for a week are from the day before its last trading day (see Conventions). The week's data
+  is collected in one weekend run; nothing is filled in later.
+- **Futures on 1 May 2026** are NA: the old snapshot is from Thursday 30 April, and that Friday was a trading day.
 - **Forward P/E** of NDX, IJR, DAX, AEX and Nikkei starts with the pipeline (27 Nov 2026), and the STOXX 600 has none
   in January 2026. Those weeks are NA rows.
 - **Uranium** starts 20 Nov 2026; earlier weeks are NA rows.

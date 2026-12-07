@@ -1,8 +1,8 @@
 import { Fragment, useMemo, useState } from "react";
 import { TREASURY_INSTRUMENT_ORDER, getTreasurySeries } from "../data/ratesData";
 import { useNewsletterContext } from "../state/useNewsletterContext";
-import { WEEK_MS, formatDayMonthYear } from "../utils/dates";
-import { getInverseChangeTone, type ChangeTone } from "../utils/format";
+import { WEEK_MS, formatDayMonthYear, getClosingFridayUtc } from "../utils/dates";
+import { NA, getInverseChangeTone, type ChangeTone } from "../utils/format";
 import {
   DEFAULT_CYCLE_MONTHS,
   MAX_CYCLE_MONTHS,
@@ -30,11 +30,11 @@ type TableRow = {
 const RATE_DECIMALS = 2;
 
 function formatRate(value: number | null) {
-  return value === null ? "" : value.toFixed(2);
+  return value === null ? NA : value.toFixed(2);
 }
 
 function formatNominalChange(value: number | null) {
-  if (value === null) return "";
+  if (value === null) return NA;
   if (Math.abs(value) < 0.00005) return "0.00";
   return `${value > 0 ? "+" : ""}${value.toFixed(2)}`;
 }
@@ -69,17 +69,17 @@ export function RatesAndYield() {
 
     for (const ticker of TREASURY_INSTRUMENT_ORDER) {
       const series = seriesByTicker.get(ticker) ?? [];
-      const figures = activeTime !== null ? getWeekFigures(series, activeTime, RATE_DECIMALS) : null;
+      const figures = activeTime !== null ? getWeekFigures(series, "us_bond", activeTime, RATE_DECIMALS) : null;
 
       if (activeTime === null || figures === null) {
-        for (const cells of columns) cells.push({ text: "" });
+        for (const cells of columns) cells.push({ text: activeTime === null ? "" : NA });
         continue;
       }
 
       const { current, lastWeek, yearStart, weekChange, ytdChange } = figures;
       const cyclePoint = getCyclePoint(series, figures.activeIndex, cycleMode, cycleMonths, activeTime);
 
-      cycleDateCells.push({ text: cyclePoint ? formatDayMonthYear(cyclePoint.time) : "" });
+      cycleDateCells.push({ text: cyclePoint ? formatDayMonthYear(cyclePoint.time) : NA });
       cycleRateCells.push({ text: formatRate(cyclePoint?.value ?? null) });
       currentCells.push({ text: formatRate(current) });
       lastWeekCells.push({ text: formatRate(lastWeek) });
@@ -88,8 +88,8 @@ export function RatesAndYield() {
       ytdChangeCells.push({ text: formatNominalChange(ytdChange), tone: getInverseChangeTone(ytdChange) });
     }
 
-    const activeWeekLabel = activeTime !== null ? formatDayMonthYear(activeTime) : "--";
-    const lastWeekLabel = activeTime !== null ? formatDayMonthYear(activeTime - WEEK_MS) : "--";
+    const activeWeekLabel = activeTime !== null ? formatDayMonthYear(getClosingFridayUtc(activeTime)) : "--";
+    const lastWeekLabel = activeTime !== null ? formatDayMonthYear(getClosingFridayUtc(activeTime - WEEK_MS)) : "--";
 
     return [
       { label: cycleMode === "high" ? "Cycle High Date" : "Cycle Low Date", cells: cycleDateCells, isDate: true },

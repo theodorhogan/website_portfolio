@@ -1,11 +1,8 @@
+import type { QuotedSeries } from "../data/equityData";
+import { getWeekPoint } from "../data/tradingDays";
 import { DAY_MS, WEEK_MS } from "../utils/dates";
-import { formatPercentChange, formatPrice, getChangeTone, type ChangeTone } from "../utils/format";
-import {
-  computePercentChange,
-  computeRollingHigh,
-  getAlignedPoint,
-  type TimedValuePoint,
-} from "../utils/timeSeries";
+import { NA, formatPercentChange, formatPrice, getChangeTone, type ChangeTone } from "../utils/format";
+import { computePercentChange, computeRollingHigh } from "../utils/timeSeries";
 
 export type QuoteRow = {
   ticker: string;
@@ -19,34 +16,37 @@ export type QuoteRow = {
 
 const TRAILING_52_WEEK_MS = 364 * DAY_MS;
 
-/** Price, week-on-week change, prior week's change and trailing high for one ticker as of `time`. */
-export function buildQuoteRow(ticker: string, series: readonly TimedValuePoint[], time: number | null): QuoteRow {
-  const current = time === null ? null : getAlignedPoint(series, time);
-
-  if (time === null || !current) {
+/**
+ * Price, week-on-week change, prior week's change and trailing high for one ticker as of `time`.
+ * Each figure is NA when a close it needs is not from its week's last trading day.
+ */
+export function buildQuoteRow(ticker: string, series: QuotedSeries | undefined, time: number | null): QuoteRow {
+  if (time === null || !series) {
     return {
       ticker,
-      price: "--",
-      weekChange: "--",
+      price: NA,
+      weekChange: NA,
       weekTone: "neutral",
-      lastWeekChange: "--",
+      lastWeekChange: NA,
       lastWeekTone: "neutral",
-      high52Week: "--",
+      high52Week: NA,
     };
   }
 
-  const lastWeek = getAlignedPoint(series, time - WEEK_MS)?.value ?? null;
-  const twoWeeks = getAlignedPoint(series, time - 2 * WEEK_MS)?.value ?? null;
-  const weekChange = computePercentChange(current.value, lastWeek);
+  const { points, market } = series;
+  const current = getWeekPoint(points, market, time);
+  const lastWeek = getWeekPoint(points, market, time - WEEK_MS)?.value ?? null;
+  const twoWeeks = getWeekPoint(points, market, time - 2 * WEEK_MS)?.value ?? null;
+  const weekChange = computePercentChange(current?.value ?? null, lastWeek);
   const lastWeekChange = computePercentChange(lastWeek, twoWeeks);
 
   return {
     ticker,
-    price: formatPrice(current.value),
+    price: formatPrice(current?.value ?? null),
     weekChange: formatPercentChange(weekChange),
     weekTone: getChangeTone(weekChange),
     lastWeekChange: formatPercentChange(lastWeekChange, true),
     lastWeekTone: getChangeTone(lastWeekChange),
-    high52Week: formatPrice(computeRollingHigh(series, current.time, TRAILING_52_WEEK_MS)),
+    high52Week: formatPrice(current && computeRollingHigh(points, current.time, TRAILING_52_WEEK_MS)),
   };
 }

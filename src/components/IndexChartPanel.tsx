@@ -3,7 +3,7 @@ import { CrosshairMode, createChart, type IChartApi, type ISeriesApi, type Time 
 import { formatForwardPe } from "../data/earningsData";
 import { useNewsletterContext } from "../state/useNewsletterContext";
 import { MONTH_LABELS, formatDayMonthYear } from "../utils/dates";
-import { formatPrice } from "../utils/format";
+import { NA, formatPrice } from "../utils/format";
 import { formatChartSubtitleDate, getIndexChartDataset, type IndexKey } from "./indexChartData";
 import { PanelShell } from "./PanelShell";
 import "./IndexChart.css";
@@ -123,7 +123,7 @@ export function IndexChartPanel({ index, badge, title }: IndexChartPanelProps) {
                 highDeltaPct !== null && highDeltaPct < 0 ? "index-chart__athDelta--down" : "index-chart__athDelta--flat"
               }
             >
-              ({highDeltaPct === null ? "--" : `${highDeltaPct >= 0 ? "+" : ""}${highDeltaPct.toFixed(2)}%`})
+              ({highDeltaPct === null ? NA : `${highDeltaPct >= 0 ? "+" : ""}${highDeltaPct.toFixed(2)}%`})
             </span>{" "}
             | Close {formatPrice(latestClose)} | {formatChartSubtitleDate(chartData.latestTimeMs)}
           </span>
