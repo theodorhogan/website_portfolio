@@ -49,6 +49,23 @@
         {"date": "2026-12-10", "ticker": "CIEN", "name": "Ciena", "when": "pre-market", "epsEstimate": 2.09, "estimates": 8, "epsYearAgo": 0.91, "marketCapBn": 41.606623, "source": "lseg"},
         {"date": "2026-12-10", "ticker": "COST", "name": "Costco Wholesale", "when": "after-close", "epsEstimate": 4.94, "estimates": 11, "epsYearAgo": 4.5, "marketCapBn": 485.341856, "source": "lseg"}
       ]
+    },
+    {
+      "week": "2026-12-11",
+      "rows": [
+        {"date": "2026-12-14", "ticker": "ORCL", "name": "Oracle", "when": "after-close", "epsEstimate": 1.89, "estimates": 10, "epsYearAgo": 2.26, "marketCapBn": 292.57669, "source": "lseg"},
+        {"date": "2026-12-15", "ticker": "NDSN", "name": "Nordson", "when": "after-close", "epsEstimate": 3.46, "estimates": 4, "epsYearAgo": 3.03, "marketCapBn": 17.6728515, "source": "lseg"},
+        {"date": "2026-12-16", "ticker": "JBL", "name": "Jabil", "when": "pre-market", "epsEstimate": 4.05, "estimates": 3, "epsYearAgo": 2.85, "marketCapBn": 23.793281, "source": "lseg"},
+        {"date": "2026-12-16", "ticker": "LEN", "name": "Lennar", "when": "after-close", "epsEstimate": 1.48, "estimates": 7, "epsYearAgo": 1.93, "marketCapBn": 18.0423537, "source": "lseg"},
+        {"date": "2026-12-17", "ticker": "ACN", "name": "Accenture", "when": "pre-market", "epsEstimate": 3.94, "estimates": 8, "epsYearAgo": 3.94, "marketCapBn": 161.047544, "source": "lseg"},
+        {"date": "2026-12-17", "ticker": "CTAS", "name": "Cintas", "when": "pre-market", "epsEstimate": 1.37, "estimates": 9, "epsYearAgo": 1.21, "marketCapBn": 87.475642, "source": "lseg"},
+        {"date": "2026-12-17", "ticker": "GIS", "name": "General Mills", "when": "pre-market", "epsEstimate": 0.94, "estimates": 7, "epsYearAgo": 1.1, "marketCapBn": 17.0618665, "source": "lseg"},
+        {"date": "2026-12-17", "ticker": "FDS", "name": "FactSet Research Systems", "when": "pre-market", "epsEstimate": 4.99, "estimates": 6, "epsYearAgo": 4.51, "marketCapBn": 11.1304653, "source": "lseg"},
+        {"date": "2026-12-17", "ticker": "MU", "name": "Micron Technology", "when": "after-close", "epsEstimate": 38.24, "estimates": 8, "epsYearAgo": 4.78, "marketCapBn": 803.99126, "source": "lseg"},
+        {"date": "2026-12-17", "ticker": "NKE", "name": "Nike", "when": "after-close", "epsEstimate": 0.38, "estimates": 11, "epsYearAgo": 0.53, "marketCapBn": 50.634179, "source": "lseg"},
+        {"date": "2026-12-18", "ticker": "CCL", "name": "Carnival", "when": "pre-market", "epsEstimate": 0.22, "estimates": 7, "epsYearAgo": 0.34, "marketCapBn": 39.141601, "source": "lseg"},
+        {"date": "2026-12-18", "ticker": "DRI", "name": "Darden Restaurants", "when": "pre-market", "epsEstimate": 2.26, "estimates": 10, "epsYearAgo": 2.08, "marketCapBn": 26.3770808, "source": "lseg"}
+      ]
     }
   ]
 }

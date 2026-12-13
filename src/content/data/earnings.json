@@ -1207,6 +1207,32 @@
         "published": "2026-12-04"
       },
       "stoxx": null
+    },
+    {
+      "week": "2026-12-11",
+      "season": "2026Q3",
+      "reported": 498,
+      "total": 500,
+      "beatPct": 83.9,
+      "beatPctLongRun": 67.7,
+      "surprisePct": 5.8,
+      "epsGrowthPct": 34.7,
+      "epsGrowthExEnergyPct": 29.4,
+      "fwd4qEps": 408.13,
+      "reportingNextWeek": 12,
+      "comment": "LSEG's This Week in Earnings shows 83.9% of the 498 S&P 500 reporters beating Q3 2026 earnings estimates, against a long-term average of 67.7%, with results 5.8% above estimates in aggregate. Health care (12.0%), energy (9.5%) and utilities (6.9%) had the largest surprise factors, while materials was weakest, with 50.0% of companies beating and a surprise factor of 0.9%.",
+      "source": {
+        "title": "This Week in Earnings",
+        "url": "https://lipperalpha.refinitiv.com/2026/12/this-week-in-earnings-26q3-december-11-2026/",
+        "published": "2026-12-11"
+      },
+      "stoxx": {
+        "reported": 300,
+        "beatPct": 57.0,
+        "epsGrowthPct": 25.3,
+        "forwardPe": 13.7,
+        "source": {"title": "STOXX 600 Earnings Outlook", "url": "https://lipperalpha.refinitiv.com/2026/12/stoxx-600-earnings-outlook-26q3-december-10-2026/", "published": "2026-12-10"}
+      }
     }
   ]
 }
