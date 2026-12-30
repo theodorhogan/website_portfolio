@@ -1,69 +1,69 @@
 {
-  "generated": "2026-12-20T20:30:18Z",
+  "generated": "2026-12-27T10:48:59Z",
   "datasets": [
     {
       "file": "trading-days.csv",
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-25",
       "source": "holiday rules",
       "held": []
     },
     {
       "file": "instruments.csv",
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-25",
       "source": "watchlist.toml and fixed lists",
       "held": []
     },
     {
       "file": "closes-daily.csv",
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-25",
       "source": "yahoo; MSCI, R2000: backfill, factset; some days: factset",
       "held": []
     },
     {
       "file": "commodity-contracts.csv",
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-24",
       "source": "yahoo",
       "held": []
     },
     {
       "file": "index-ohlc.csv",
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-24",
       "source": "yahoo",
       "held": []
     },
     {
       "file": "treasury-nominal.csv",
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-24",
       "source": "treasury.gov",
       "held": []
     },
     {
       "file": "treasury-real.csv",
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-24",
       "source": "treasury.gov",
       "held": []
     },
     {
       "file": "series.csv",
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-25",
       "source": ", backfill, factset, fred, nyfed",
       "held": []
     },
     {
       "file": "zq.csv",
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-24",
       "source": "backfill, factset, yahoo",
       "held": []
     },
     {
       "file": "fedwatch.json",
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-24",
       "source": "zq.csv, EFFR, Fed calendar",
       "held": []
     },
     {
       "file": "index-pe.csv",
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-24",
       "source": "backfill, factset, lseg, na",
       "held": [
         "STOXX600",
@@ -72,7 +72,7 @@
     },
     {
       "file": "econ-us.json",
-      "asOf": "2026-12-18",
+      "asOf": "2026-12-25",
       "source": "fred, factset",
       "held": []
     },
@@ -89,7 +89,7 @@
       "asOf": "2026-12-11",
       "source": "lseg, nasdaq",
       "held": [
-        "2026-12-18"
+        "2026-12-25"
       ]
     }
   ]
